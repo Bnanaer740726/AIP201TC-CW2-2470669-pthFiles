@@ -1,0 +1,26 @@
+{
+  "n_inspected": 30,
+  "population": "frozen seed42 misclassified official test images",
+  "selection_seed": 2470669,
+  "category_counts": {
+    "Fine-grained appearance": 13,
+    "Pose or occlusion": 5,
+    "Crop or framing loss": 9,
+    "Low detail": 3
+  },
+  "finetune_corrected_by_category": {
+    "Fine-grained appearance": 5,
+    "Pose or occlusion": 4,
+    "Crop or framing loss": 3,
+    "Low detail": 0
+  },
+  "most_common_category": "Fine-grained appearance",
+  "most_common_count": 13,
+  "definitions": {
+    "Fine-grained appearance": "Usable head/body view with shared coat, texture or morphological cues across the annotated and predicted breeds.",
+    "Crop or framing loss": "The exact center crop visibly removes head, ear, limb or body-proportion cues present in the original.",
+    "Pose or occlusion": "Viewpoint, posture, closed eyes or an object hides or distorts discriminating cues.",
+    "Low detail": "A small or visibly coarse subject limits fine facial evidence after preprocessing."
+  },
+  "interpretation": "One primary observed category per error; categories are evidence-based candidate mechanisms, not causal proof. Counts refer to the 30 inspected errors."
+}

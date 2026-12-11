@@ -1,0 +1,25 @@
+{
+  "methods": [
+    "scratch",
+    "frozen_random",
+    "frozen",
+    "finetune"
+  ],
+  "run_seeds": [
+    42,
+    43,
+    44
+  ],
+  "split_seed": 2470669,
+  "epochs_each": 40,
+  "batch_size": 64,
+  "selection": "minimum validation cross-entropy",
+  "primary_comparison_seed": 42,
+  "audit_seed": 2470669,
+  "paired_bootstrap_seed": 2470669,
+  "bootstrap_resamples": 10000,
+  "primary_comparison": "frozen minus scratch",
+  "representation_control": "frozen minus frozen_random",
+  "secondary_comparison": "finetune minus frozen",
+  "test_policy": "Train all twelve systems before examining held-out results."
+}

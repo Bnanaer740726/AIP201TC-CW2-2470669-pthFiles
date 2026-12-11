@@ -1,0 +1,6 @@
+﻿# Checkpoints live in the GitHub release, not in git history:
+models/*.pth
+models/*.part
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

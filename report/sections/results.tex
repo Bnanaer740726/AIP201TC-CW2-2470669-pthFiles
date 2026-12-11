@@ -1,0 +1,47 @@
+\section{Results and Discussion}
+\subsection{The transferred encoder explains the gain}
+Table~\ref{tab:results} shows a \textbf{40.41-point mean accuracy gain for F over S} with the same deployed architecture. Macro recall tracks accuracy, so mild breed imbalance does not explain the gain. The matched F/R recipes yield 89.72\%/9.71\%: a small trained head is insufficient without useful encoder state, including learned BatchNorm buffers.
+
+For seed 42, F--S gains 41.29 points (95\% interval [39.66,42.98]); F--R gains 80.16 [78.93,81.41]. Both Holm-adjusted tests give $p<0.001$ (Fig.~\ref{fig:breakdown}(b)). These effects differ from the three-seed means because they compare particular fitted models. S's loss still declines near the budget limit (Fig.~\ref{fig:curves}); its 49.31\% describes this 40-epoch recipe. Longer validation-selected runs would test whether transfer's advantage persists beyond faster learning.
+
+\subsection{Full adaptation redistributes errors}
+T is lower than F in all three runs, but seed 42 differs by only $-0.30$ points (interval [$-1.17,+0.57$], adjusted $p=0.552$). \textbf{Freezing has no statistically established accuracy advantage.} T fixes 136 F errors and introduces 147: a small net difference conceals substantial changes.
+
+Across seeds, T improves cat-breed accuracy from 84.31\% to 86.67\%, but reduces dog-breed accuracy from 92.30\% to 90.49\% (Fig.~\ref{fig:breakdown}(a)). For seed 42, cats gain 84 corrections against 53 new errors; dogs gain 52 but acquire 94. The larger dog subgroup outweighs the cat improvement. Aggregate accuracy therefore hides a useful adaptation effect.
+
+The change is not explained simply by class counts: Birman and American pit bull terrier each have 80 training images, yet T changes their mean recall by $+10.00$ and $-10.67$ points. Egyptian Mau improves by 9.28 points with only 74 examples. These differences suggest that adapting shared features helps some breed boundaries while disrupting others; species alone is not a sufficient explanation.
+
+F is preferable for this budget: T takes 201.7 versus 81.3 seconds, has 20.1\% higher CE (0.383 versus 0.319), and wrong-prediction confidence averages 63.32\% versus 58.63\%. Stronger target-training fit with a larger validation gap (Fig.~\ref{fig:curves}) is consistent with overfitting. Learning rate and BatchNorm adaptation remain rival explanations; a matched T run with fixed BatchNorm statistics would discriminate the latter. Both deployed networks retain the same encoder; freezing saves optimization work, not encoder inference cost.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/subgroups_and_effects.pdf}
+\caption{(a) Frozen and fine-tuned breed accuracy by true species: means $\pm$ one sample SD across three seeds. The vertical range emphasizes their difference. (b) Seed-42 paired accuracy differences with 95\% breed-stratified bootstrap intervals; the small T--F interval is also printed numerically. Seed and test-case variation describe different uncertainties.}
+\label{fig:breakdown}
+\end{figure*}
+
+\subsection{Fine-grained cues dominate remaining failures}
+F's species accuracy is 99.34\%, and 93.55\% of its breed errors stay within species (three-seed means). For seed 42, American pit bull terrier is predicted as Staffordshire bull terrier in 24/100 cases and American bulldog in 15/100; Birman/Ragdoll confusion is 14/100 in each direction. Difficulty concentrates among related appearances.
+
+I inspect 30 randomly selected F errors (seed 2470669), comparing originals with exact model crops. Table~\ref{tab:audit} summarizes primary categories; \texttt{results/error\_audit.csv} records each prediction and visible evidence. \texttt{Birman\_82} retains blue eyes and a pale pointed coat but is classified as Ragdoll. Nine crops remove useful cues: \texttt{american\_bulldog\_36} loses eyes/upper head; \texttt{Persian\_6} loses ear tips. Global averaging can further dilute localized shape cues while retaining shared textures.
+
+\begin{table}[t]
+\centering
+\caption{Thirty manually inspected F errors. One primary category per case; last column: corrections by T on the same view.}
+\label{tab:audit}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Primary category & Cases & T corrects \\
+\midrule
+Fine-grained appearance & 13 & 5 \\
+Crop or framing loss & 9 & 3 \\
+Pose or occlusion & 5 & 4 \\
+Low detail & 3 & 0 \\
+\midrule
+Total & 30 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+I would compare head-aware and current crops on the common subset with supplied head boxes, keeping IDs, encoder, head and training recipe fixed. Validation macro recall and crop-risk performance would guide selection before fresh held-out evaluation. This targets missing head cues and fine-grained appearance. T already corrects three crop-risk cases without changing the view, so the audit motivates testing information loss without establishing causation. Deployment would also require reliable head localization.

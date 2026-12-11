@@ -1,0 +1,38 @@
+{
+  "inference_isolated": {
+    "scratch": {
+      "passed": true,
+      "CPU": true,
+      "empty_pretrained_cache": true,
+      "dataset_absent": true,
+      "stdout": "Input: example.jpg\nModel: ResNet-18 trained from random initialization (seed 42, selected epoch 32)\nPreprocessing: RGB, bilinear resize to short side 256, center crop 224, ImageNet normalization.\nPredicted breed: Sphynx (cat)\nConfidence: 43.72%\nTop three breeds:\n  1. Sphynx: 43.72%\n  2. Abyssinian: 35.27%\n  3. shiba inu: 4.25%\nConfidence is the model's softmax score across the 37 known breeds.\n",
+      "stderr": ""
+    },
+    "frozen_random": {
+      "passed": true,
+      "CPU": true,
+      "empty_pretrained_cache": true,
+      "dataset_absent": true,
+      "stdout": "Input: example.jpg\nModel: frozen random ResNet-18 with a trained linear classifier (control) (seed 42, selected epoch 39)\nPreprocessing: RGB, bilinear resize to short side 256, center crop 224, ImageNet normalization.\nPredicted breed: Bombay (cat)\nConfidence: 11.06%\nTop three breeds:\n  1. Bombay: 11.06%\n  2. newfoundland: 7.05%\n  3. scottish terrier: 6.95%\nConfidence is the model's softmax score across the 37 known breeds.\n",
+      "stderr": ""
+    },
+    "frozen": {
+      "passed": true,
+      "CPU": true,
+      "empty_pretrained_cache": true,
+      "dataset_absent": true,
+      "stdout": "Input: example.jpg\nModel: frozen ImageNet ResNet-18 with a trained linear classifier (seed 42, selected epoch 38)\nPreprocessing: RGB, bilinear resize to short side 256, center crop 224, ImageNet normalization.\nPredicted breed: Abyssinian (cat)\nConfidence: 98.66%\nTop three breeds:\n  1. Abyssinian: 98.66%\n  2. Russian Blue: 0.52%\n  3. Siamese: 0.19%\nConfidence is the model's softmax score across the 37 known breeds.\n",
+      "stderr": ""
+    },
+    "finetune": {
+      "passed": true,
+      "CPU": true,
+      "empty_pretrained_cache": true,
+      "dataset_absent": true,
+      "stdout": "Input: example.jpg\nModel: ImageNet ResNet-18 fully fine-tuned on pet breeds (seed 42, selected epoch 38)\nPreprocessing: RGB, bilinear resize to short side 256, center crop 224, ImageNet normalization.\nPredicted breed: Abyssinian (cat)\nConfidence: 99.23%\nTop three breeds:\n  1. Abyssinian: 99.23%\n  2. shiba inu: 0.20%\n  3. chihuahua: 0.13%\nConfidence is the model's softmax score across the 37 known breeds.\n",
+      "stderr": ""
+    }
+  },
+  "training_notebook_executed": true,
+  "inference_notebook_executed": true
+}

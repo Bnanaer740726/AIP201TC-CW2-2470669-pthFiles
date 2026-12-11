@@ -1,0 +1,42 @@
+\section{Methodology and Experimental Setup}
+\subsection{One architecture, four training configurations}
+Figure~\ref{fig:method} shows the shared ResNet-18. Each basic block computes $\mathrm{ReLU}(F(x)+P(x))$: $F$ has two bias-free $3\!\times\!3$ convolutions (padding 1), each with BatchNorm, and an intervening ReLU. The skip $P$ is identity or a $1\!\times\!1$ projection with BatchNorm. The stem uses a $7\!\times\!7$ convolution (stride 2, padding 3), BatchNorm, ReLU and $3\!\times\!3$ max pooling (stride 2, padding 1). Two blocks per stage have 64/128/256/512 channels and $56^2/28^2/14^2/7^2$ spatial positions. The first block of each later stage downsamples with stride 2 in its first convolution and projection. Global average pooling and a biased Linear$(512,37)$ complete the network: 17 main-path convolutions, three projections and one linear layer (the conventional 18-layer count excludes projections). Total/head parameter counts are 11,195,493/18,981.
+
+\textit{From scratch (S).} I randomly initialize and train the complete network. Residual connections and hierarchical spatial features provide a meaningful image baseline, structurally different from CW1's two-convolution network. It loads no pretrained weights.
+
+\textit{Pretrained frozen (F).} ImageNet's natural-image features are relevant to pet photographs; ResNet-18 also permits a matched scratch architecture within the checkpoint budget. With only 74--80 target images per breed, a linear head limits fitted capacity while directly testing representation quality. I load torchvision 0.18.0's \texttt{ResNet18\_Weights.IMAGENET1K\_V1}, file \texttt{resnet18-f37072fd.pth}. I retain the encoder through \texttt{layer4} ($512\!\times\!7\!\times\!7$), average-pool it and replace the 1,000-class output with the new linear head. Encoder gradients are disabled and evaluation mode preserves BatchNorm buffers. Only 0.17\% of parameters train.
+
+\textit{Random frozen (R).} I freeze the randomly initialized encoder, including BatchNorm buffers, and train the identical head. Only encoder initialization state differs from F; head initialization, trainable capacity, resolution, augmentation and optimization match. This isolates the contribution of pretrained encoder state.
+
+\textit{Full fine-tuning (T).} I train the entire pretrained encoder and new head, including BatchNorm updates, allowing task-specific feature adaptation.
+
+\begin{table*}[t]
+\centering
+\caption{Official test results: mean $\pm$ sample SD across seeds 42/43/44. Each network has 11.195 M deployed parameters. Time includes 40 training epochs and validation/checkpoint selection.}
+\label{tab:results}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Configuration & Trainable (M) & Accuracy (\%) & Macro recall (\%) & Cross-entropy & Time (s) \\
+\midrule
+S From scratch & 11.195 & $49.31\pm1.25$ & $49.27\pm1.23$ & $1.741\pm0.052$ & $202.3\pm1.2$ \\
+R Random frozen & 0.019 & $9.71\pm0.25$ & $9.92\pm0.23$ & $3.426\pm0.026$ & $82.7\pm1.6$ \\
+F Pretrained frozen & 0.019 & $89.72\pm0.10$ & $89.66\pm0.10$ & $0.319\pm0.002$ & $81.3\pm1.1$ \\
+T Full fine-tuning & 11.195 & $89.26\pm0.14$ & $89.20\pm0.15$ & $0.383\pm0.003$ & $201.7\pm1.2$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/learning_curves.pdf}
+\caption{Training and validation cross-entropy: thin curves show individual seeds, thick curves their means. Panels share the logarithmic loss axis; dashed lines mark learning-rate reductions. T achieves much lower training loss without a comparable validation gain.}
+\label{fig:curves}
+\end{figure*}
+
+\subsection{Training, selection and evaluation}
+I use unweighted cross-entropy, Adam ($\beta_1=0.9$, $\beta_2=0.999$, $\epsilon=10^{-8}$), weight decay $10^{-4}$, batch size 64 and 40 epochs. Initial learning rates are $10^{-3}$ for S/R/F and $10^{-4}$ for T; StepLR multiplies them by 0.1 after epochs 15 and 30. Seeds 42/43/44 match new-head initialization, image order and augmentation process. I select the earliest minimum validation-cross-entropy checkpoint and finish all 12 runs before testing.
+
+Training uses one RTX 4080 SUPER (31.48 GiB), PyTorch 2.3.0+cu121, and BF16 autocast with FP32 weights/Adam state. Evaluation uses FP32. Timing excludes extraction and final testing. I report accuracy, macro breed recall $\frac1{37}\sum_c\mathrm{correct}_c/n_c$ and cross-entropy (CE), covering overall correctness, equal breed weighting and predicted distributions.
+
+The three prespecified contrasts are F--S, F--R and T--F. Besides seed means and sample SDs, I compare seed-42 models with an exact two-sided McNemar test~\cite{mcnemar1947} and a 95\% percentile interval from 10,000 paired, within-breed bootstrap resamples~\cite{efron1979} (seed 2470669). Holm adjustment~\cite{holm1979} covers all three contrasts. Case-level intervals condition on fitted models and observed class counts. F--S changes initialization and trainable subset; T--F also changes learning rate and BatchNorm adaptation. ImageNet pretraining supplies additional data and compute.

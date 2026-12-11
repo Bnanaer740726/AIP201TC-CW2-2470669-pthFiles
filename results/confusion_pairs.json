@@ -1,0 +1,794 @@
+[
+  {
+    "count": 24,
+    "true": "american_pit_bull_terrier",
+    "predicted": "staffordshire_bull_terrier",
+    "same_species": true
+  },
+  {
+    "count": 17,
+    "true": "Egyptian_Mau",
+    "predicted": "Bengal",
+    "same_species": true
+  },
+  {
+    "count": 15,
+    "true": "american_pit_bull_terrier",
+    "predicted": "american_bulldog",
+    "same_species": true
+  },
+  {
+    "count": 14,
+    "true": "Birman",
+    "predicted": "Ragdoll",
+    "same_species": true
+  },
+  {
+    "count": 14,
+    "true": "Ragdoll",
+    "predicted": "Birman",
+    "same_species": true
+  },
+  {
+    "count": 12,
+    "true": "staffordshire_bull_terrier",
+    "predicted": "american_bulldog",
+    "same_species": true
+  },
+  {
+    "count": 12,
+    "true": "staffordshire_bull_terrier",
+    "predicted": "american_pit_bull_terrier",
+    "same_species": true
+  },
+  {
+    "count": 11,
+    "true": "British_Shorthair",
+    "predicted": "Russian_Blue",
+    "same_species": true
+  },
+  {
+    "count": 9,
+    "true": "Maine_Coon",
+    "predicted": "Bengal",
+    "same_species": true
+  },
+  {
+    "count": 9,
+    "true": "Maine_Coon",
+    "predicted": "Ragdoll",
+    "same_species": true
+  },
+  {
+    "count": 7,
+    "true": "american_bulldog",
+    "predicted": "boxer",
+    "same_species": true
+  },
+  {
+    "count": 7,
+    "true": "Birman",
+    "predicted": "Siamese",
+    "same_species": true
+  },
+  {
+    "count": 6,
+    "true": "Abyssinian",
+    "predicted": "Bengal",
+    "same_species": true
+  },
+  {
+    "count": 6,
+    "true": "american_pit_bull_terrier",
+    "predicted": "german_shorthaired",
+    "same_species": true
+  },
+  {
+    "count": 6,
+    "true": "basset_hound",
+    "predicted": "beagle",
+    "same_species": true
+  },
+  {
+    "count": 6,
+    "true": "boxer",
+    "predicted": "american_bulldog",
+    "same_species": true
+  },
+  {
+    "count": 6,
+    "true": "Persian",
+    "predicted": "Ragdoll",
+    "same_species": true
+  },
+  {
+    "count": 6,
+    "true": "Russian_Blue",
+    "predicted": "British_Shorthair",
+    "same_species": true
+  },
+  {
+    "count": 6,
+    "true": "Sphynx",
+    "predicted": "chihuahua",
+    "same_species": false
+  },
+  {
+    "count": 5,
+    "true": "Bengal",
+    "predicted": "Egyptian_Mau",
+    "same_species": true
+  },
+  {
+    "count": 5,
+    "true": "miniature_pinscher",
+    "predicted": "staffordshire_bull_terrier",
+    "same_species": true
+  },
+  {
+    "count": 4,
+    "true": "beagle",
+    "predicted": "basset_hound",
+    "same_species": true
+  },
+  {
+    "count": 4,
+    "true": "Bengal",
+    "predicted": "Maine_Coon",
+    "same_species": true
+  },
+  {
+    "count": 4,
+    "true": "Bombay",
+    "predicted": "Russian_Blue",
+    "same_species": true
+  },
+  {
+    "count": 4,
+    "true": "chihuahua",
+    "predicted": "miniature_pinscher",
+    "same_species": true
+  },
+  {
+    "count": 4,
+    "true": "english_setter",
+    "predicted": "english_cocker_spaniel",
+    "same_species": true
+  },
+  {
+    "count": 4,
+    "true": "Russian_Blue",
+    "predicted": "Bombay",
+    "same_species": true
+  },
+  {
+    "count": 4,
+    "true": "Siamese",
+    "predicted": "Birman",
+    "same_species": true
+  },
+  {
+    "count": 4,
+    "true": "wheaten_terrier",
+    "predicted": "havanese",
+    "same_species": true
+  },
+  {
+    "count": 4,
+    "true": "yorkshire_terrier",
+    "predicted": "havanese",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "american_bulldog",
+    "predicted": "american_pit_bull_terrier",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "american_bulldog",
+    "predicted": "staffordshire_bull_terrier",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "British_Shorthair",
+    "predicted": "Abyssinian",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "British_Shorthair",
+    "predicted": "Ragdoll",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "english_cocker_spaniel",
+    "predicted": "havanese",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "Maine_Coon",
+    "predicted": "Persian",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "miniature_pinscher",
+    "predicted": "chihuahua",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "pomeranian",
+    "predicted": "Persian",
+    "same_species": false
+  },
+  {
+    "count": 3,
+    "true": "pug",
+    "predicted": "boxer",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "Ragdoll",
+    "predicted": "Persian",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "Russian_Blue",
+    "predicted": "Abyssinian",
+    "same_species": true
+  },
+  {
+    "count": 3,
+    "true": "staffordshire_bull_terrier",
+    "predicted": "boxer",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "american_bulldog",
+    "predicted": "saint_bernard",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "american_pit_bull_terrier",
+    "predicted": "boxer",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "Bengal",
+    "predicted": "Abyssinian",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "Bombay",
+    "predicted": "pug",
+    "same_species": false
+  },
+  {
+    "count": 2,
+    "true": "British_Shorthair",
+    "predicted": "Bombay",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "British_Shorthair",
+    "predicted": "Egyptian_Mau",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "British_Shorthair",
+    "predicted": "Maine_Coon",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "chihuahua",
+    "predicted": "american_bulldog",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "miniature_pinscher",
+    "predicted": "american_pit_bull_terrier",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "Persian",
+    "predicted": "Maine_Coon",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "pomeranian",
+    "predicted": "samoyed",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "Ragdoll",
+    "predicted": "Siamese",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "shiba_inu",
+    "predicted": "samoyed",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "Siamese",
+    "predicted": "chihuahua",
+    "same_species": false
+  },
+  {
+    "count": 2,
+    "true": "Sphynx",
+    "predicted": "Abyssinian",
+    "same_species": true
+  },
+  {
+    "count": 2,
+    "true": "wheaten_terrier",
+    "predicted": "scottish_terrier",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Abyssinian",
+    "predicted": "Maine_Coon",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Abyssinian",
+    "predicted": "miniature_pinscher",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "Abyssinian",
+    "predicted": "Russian_Blue",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Abyssinian",
+    "predicted": "Sphynx",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "american_bulldog",
+    "predicted": "Sphynx",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "american_pit_bull_terrier",
+    "predicted": "beagle",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "american_pit_bull_terrier",
+    "predicted": "Sphynx",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "basset_hound",
+    "predicted": "english_setter",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "basset_hound",
+    "predicted": "saint_bernard",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "beagle",
+    "predicted": "american_bulldog",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "beagle",
+    "predicted": "american_pit_bull_terrier",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Birman",
+    "predicted": "japanese_chin",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "Birman",
+    "predicted": "Maine_Coon",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Birman",
+    "predicted": "Persian",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Bombay",
+    "predicted": "Bengal",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Bombay",
+    "predicted": "Ragdoll",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "boxer",
+    "predicted": "Bengal",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "boxer",
+    "predicted": "saint_bernard",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "British_Shorthair",
+    "predicted": "Bengal",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "chihuahua",
+    "predicted": "pomeranian",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "chihuahua",
+    "predicted": "shiba_inu",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Egyptian_Mau",
+    "predicted": "Maine_Coon",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "english_cocker_spaniel",
+    "predicted": "english_setter",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "english_cocker_spaniel",
+    "predicted": "saint_bernard",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "english_setter",
+    "predicted": "beagle",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "english_setter",
+    "predicted": "german_shorthaired",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "english_setter",
+    "predicted": "saint_bernard",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "german_shorthaired",
+    "predicted": "staffordshire_bull_terrier",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "great_pyrenees",
+    "predicted": "english_setter",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "great_pyrenees",
+    "predicted": "newfoundland",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "great_pyrenees",
+    "predicted": "samoyed",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "great_pyrenees",
+    "predicted": "shiba_inu",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "great_pyrenees",
+    "predicted": "wheaten_terrier",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "havanese",
+    "predicted": "english_cocker_spaniel",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "havanese",
+    "predicted": "scottish_terrier",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "havanese",
+    "predicted": "shiba_inu",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "havanese",
+    "predicted": "yorkshire_terrier",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "keeshond",
+    "predicted": "Birman",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "keeshond",
+    "predicted": "Persian",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "keeshond",
+    "predicted": "pomeranian",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Maine_Coon",
+    "predicted": "Abyssinian",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Maine_Coon",
+    "predicted": "Bombay",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Maine_Coon",
+    "predicted": "shiba_inu",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "miniature_pinscher",
+    "predicted": "Bengal",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "miniature_pinscher",
+    "predicted": "Bombay",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "miniature_pinscher",
+    "predicted": "Sphynx",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "newfoundland",
+    "predicted": "german_shorthaired",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "newfoundland",
+    "predicted": "leonberger",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "newfoundland",
+    "predicted": "scottish_terrier",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Persian",
+    "predicted": "Bengal",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Persian",
+    "predicted": "Birman",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Persian",
+    "predicted": "Bombay",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Persian",
+    "predicted": "yorkshire_terrier",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "pomeranian",
+    "predicted": "leonberger",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Ragdoll",
+    "predicted": "Maine_Coon",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Ragdoll",
+    "predicted": "shiba_inu",
+    "same_species": false
+  },
+  {
+    "count": 1,
+    "true": "Russian_Blue",
+    "predicted": "Sphynx",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "saint_bernard",
+    "predicted": "japanese_chin",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "saint_bernard",
+    "predicted": "leonberger",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "samoyed",
+    "predicted": "american_bulldog",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "scottish_terrier",
+    "predicted": "wheaten_terrier",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "shiba_inu",
+    "predicted": "boxer",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Siamese",
+    "predicted": "Abyssinian",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Siamese",
+    "predicted": "Bengal",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Siamese",
+    "predicted": "Bombay",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Siamese",
+    "predicted": "Ragdoll",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Siamese",
+    "predicted": "Russian_Blue",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Sphynx",
+    "predicted": "British_Shorthair",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "Sphynx",
+    "predicted": "Russian_Blue",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "staffordshire_bull_terrier",
+    "predicted": "basset_hound",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "staffordshire_bull_terrier",
+    "predicted": "beagle",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "staffordshire_bull_terrier",
+    "predicted": "samoyed",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "wheaten_terrier",
+    "predicted": "boxer",
+    "same_species": true
+  },
+  {
+    "count": 1,
+    "true": "wheaten_terrier",
+    "predicted": "shiba_inu",
+    "same_species": true
+  }
+]

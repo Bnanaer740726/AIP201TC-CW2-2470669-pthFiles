@@ -1,0 +1,23 @@
+{
+  "formats": {
+    "JPEG": 7345,
+    "PNG": 4
+  },
+  "non_RGB": [
+    [
+      "Egyptian_Mau_14",
+      "PNG",
+      "RGBA"
+    ],
+    [
+      "Egyptian_Mau_186",
+      "PNG",
+      "RGBA"
+    ],
+    [
+      "Abyssinian_5",
+      "PNG",
+      "RGBA"
+    ]
+  ]
+}

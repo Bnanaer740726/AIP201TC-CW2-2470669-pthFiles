@@ -1,0 +1,23 @@
+\section{Data Processing}
+I open the original gzip-compressed TAR archives, \texttt{images.tar.gz} (791.9 MB) and \texttt{annotations.tar.gz} (19.2 MB), reject paths outside the extraction directory and linked members, and extract images/annotation text. I parse \texttt{trainval.txt} and \texttt{test.txt} directly. Each line supplies an image name, global class ID, species and within-species breed ID. The global ID minus one gives the 0--36 target; within-species IDs would not uniquely identify 37 breeds. I remove the final numeric suffix to recover breed names and check their consistency with global IDs. Species 1/2 defines the cat/dog audit groups.
+
+The official lists contain 7,349 of 7,390 image filenames; I exclude 41 unlisted images and three MAT files. Every labelled image decodes: 7,345 are JPEG and four are PNG despite \texttt{.jpg} extensions. Three PNGs are RGBA. Conversion to RGB handles both cases. Original widths span 114--3,264 pixels and heights 103--2,606. SHA-256 checks find no exact cross-split duplicates.
+
+I preserve the official 3,669-image test set. Within each breed of the 3,680-image trainval list, I sort names and permute with \texttt{torch.Generator}, seed 2470669; the first rounded 20\% form validation. The resulting train/validation/test sizes are 2,944/736/3,669 (40.1/10.0/49.9\%); a saved manifest fixes membership. Table~\ref{tab:data} gives counts. Training imbalance is mild (74--80 per breed), so I use unweighted loss and macro breed recall. The 12 cat and 25 dog breeds produce unequal species totals, motivating separate subgroup analysis.
+
+My custom \texttt{PetDataset} reads images and annotation-derived labels. I resize the short side to 256 pixels with antialiased bilinear interpolation. Training uses a random $224\!\times\!224$ crop and horizontal flip (probability 0.5); validation/test/inference use a center crop. Pixels are scaled to $[0,1]$ and normalized with ImageNet means $(0.485,0.456,0.406)$ and standard deviations $(0.229,0.224,0.225)$. Worker memory caches deterministic RGB resizing; crops and flips remain stochastic. Preprocessing fits no target test statistics.
+
+\begin{table}[t]
+\centering
+\caption{Processed data. Ranges cover all 37 breeds; species counts use the annotation field.}
+\label{tab:data}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Subset & Images & Per breed & Cats / dogs \\
+\midrule
+Training & 2,944 & 74--80 & 950 / 1,994 \\
+Validation & 736 & 19--20 & 238 / 498 \\
+Test & 3,669 & 88--100 & 1,183 / 2,486 \\
+\bottomrule
+\end{tabular}
+\end{table}

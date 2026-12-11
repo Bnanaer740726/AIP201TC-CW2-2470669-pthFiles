@@ -1,0 +1,5 @@
+# Preserve file bytes exactly: this repository mirrors a submitted package, so git must
+# not rewrite line endings. Checkpoints are published as release assets, not in git.
+* -text
+models/*.pth binary
+models/*.part binary

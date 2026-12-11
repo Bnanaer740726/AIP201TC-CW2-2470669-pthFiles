@@ -1,0 +1,9 @@
+# Tested with Python 3.12.3. Install the CUDA build of torch if training on GPU.
+torch==2.3.0
+torchvision==0.18.0
+numpy==1.26.4
+Pillow==10.3.0
+matplotlib==3.9.0
+ipython==8.25.0
+nbformat==5.10.4
+nbclient==0.10.0

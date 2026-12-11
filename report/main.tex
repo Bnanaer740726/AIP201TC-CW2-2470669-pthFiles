@@ -1,0 +1,33 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\hyphenation{op-tical net-works semi-conduc-tor}
+\begin{document}
+\title{From Random Weights to Transferred Features:\\Pet Breed Recognition with ResNet-18}
+\author{Weichu Zeng (Student ID: 2470669)}
+\markboth{AIP201TC Deep Learning, Coursework 2, December 2026}{Zeng: Pet Breed Recognition with ResNet-18}
+\maketitle
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\IEEEpeerreviewmaketitle
+\input{sections/introduction}
+\input{sections/data}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/method_overview.png}
+\caption{Shared architecture and controlled S/R/F/T configurations. Each residual stage contains two basic blocks; stage transitions use projected skips. Frozen encoders retain both parameters and BatchNorm buffers. R/F match the head and training recipe to test pretrained encoder state.}
+\label{fig:method}
+\end{figure*}
+\input{sections/methods}
+\input{sections/results}
+\input{sections/practical}
+\input{sections/conclusion}
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+\end{document}

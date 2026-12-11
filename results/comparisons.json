@@ -1,0 +1,71 @@
+[
+  {
+    "a": "scratch",
+    "b": "frozen",
+    "seed": 42,
+    "n_test": 3669,
+    "a_only_correct": 72,
+    "b_only_correct": 1587,
+    "p_two_sided": null,
+    "p_scientific": "1.885433e-372",
+    "log10_p": -371.7245888895797,
+    "difference_b_minus_a": 0.4129190515126738,
+    "ci95_percentile": [
+      0.3965658217497956,
+      0.42981738893431454
+    ],
+    "repeats": 10000,
+    "bootstrap_seed": 2470669,
+    "strata": "true breed",
+    "scope": "Paired held-out cases conditional on trained seed-42 models and observed class counts.",
+    "holm_adjusted_log10_p": -371.42355889391575,
+    "holm_adjusted_p": "3.770866e-372",
+    "family_size": 3
+  },
+  {
+    "a": "frozen_random",
+    "b": "frozen",
+    "seed": 42,
+    "n_test": 3669,
+    "a_only_correct": 21,
+    "b_only_correct": 2962,
+    "p_two_sided": null,
+    "p_scientific": "3.633884e-845",
+    "log10_p": -844.4396288824877,
+    "difference_b_minus_a": 0.8015808122104116,
+    "ci95_percentile": [
+      0.789315889888253,
+      0.8141182883619514
+    ],
+    "repeats": 10000,
+    "bootstrap_seed": 2470669,
+    "strata": "true breed",
+    "scope": "Paired held-out cases conditional on trained seed-42 models and observed class counts.",
+    "holm_adjusted_log10_p": -843.962507627768,
+    "holm_adjusted_p": "1.090165e-844",
+    "family_size": 3
+  },
+  {
+    "a": "frozen",
+    "b": "finetune",
+    "seed": 42,
+    "n_test": 3669,
+    "a_only_correct": 147,
+    "b_only_correct": 136,
+    "p_two_sided": 0.5522952923875383,
+    "p_scientific": "5.522953e-1",
+    "log10_p": -0.25782865856670556,
+    "difference_b_minus_a": -0.002998092123194331,
+    "ci95_percentile": [
+      -0.01171981466339602,
+      0.005723630417007359
+    ],
+    "repeats": 10000,
+    "bootstrap_seed": 2470669,
+    "strata": "true breed",
+    "scope": "Paired held-out cases conditional on trained seed-42 models and observed class counts.",
+    "holm_adjusted_log10_p": -0.25782865856670556,
+    "holm_adjusted_p": "5.522953e-1",
+    "family_size": 3
+  }
+]

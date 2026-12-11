@@ -1,0 +1,6 @@
+Unmodified Oxford-IIIT Pet image: Abyssinian_2.jpg
+Annotated breed: Abyssinian
+Official split: test
+Selection: first lexicographically ordered official test image; chosen independently of predictions.
+Source: https://www.robots.ox.ac.uk/~vgg/data/pets/
+Dataset creators: O. M. Parkhi, A. Vedaldi, A. Zisserman and C. V. Jawahar, Cats and Dogs, CVPR 2012.
