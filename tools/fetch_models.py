@@ -57,6 +57,8 @@ def download(name, models_dir, base_url, expected):
     target = models_dir / name
     partial = target.with_name(target.name + ".part")
     print(f"  {name}: downloading", flush=True)
+    interactive = sys.stdout.isatty()
+    next_mark = 0
     try:
         with urllib.request.urlopen(url, timeout=120) as response:
             total = int(response.headers.get("Content-Length") or 0)
@@ -68,18 +70,32 @@ def download(name, models_dir, base_url, expected):
                         break
                     handle.write(block)
                     done += len(block)
-                    if total:
+                    if not total:
+                        continue
+                    if interactive:
+                        # single rewritable line when a human is watching
                         print(
                             f"\r    {done / total:6.1%}  {done / 1048576:6.1f} / "
                             f"{total / 1048576:6.1f} MB",
                             end="",
                             flush=True,
                         )
-        if total:
+                    elif done * 100 // total >= next_mark:
+                        # plain lines when stdout is captured, e.g. redirected to a log
+                        print(
+                            f"    {done * 100 // total:3d}%  {done / 1048576:6.1f} / "
+                            f"{total / 1048576:6.1f} MB",
+                            flush=True,
+                        )
+                        next_mark += 25
+        if total and interactive:
             print()
     except Exception as error:  # noqa: BLE001 - report and continue with other files
         partial.unlink(missing_ok=True)
-        print(f"    FAILED: {error}")
+        try:
+            print(f"    FAILED: {error}")
+        except UnicodeEncodeError:
+            print(f"    FAILED: {type(error).__name__} (message not printable in this console)")
         return False
 
     actual = sha256_of(partial)
