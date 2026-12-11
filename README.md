@@ -52,7 +52,7 @@ The server uses `TORCH_CUDNN_V8_API_DISABLED=1` before importing PyTorch to sele
 | `code/src/statistics.py` | Exact paired McNemar test, paired breed-stratified bootstrap and Holm adjustment |
 | `code/train_experiments.py` | Command-line entry point for the complete experiment |
 | `code/analyze_results.py` | Numerical summaries, plots, subgroup calculations and deterministic audit-case selection |
-| `models/` | Twelve selected checkpoints: four strategies × three seeds |
+| `models/` | Twelve selected checkpoints: four strategies × three seeds (seed 42 in this zip; seeds 43–44 in the public GitHub release, see `MODELS.md`) |
 | `results/` | Split manifest, class counts, epoch histories, per-image predictions, statistical comparisons and manual error-audit log |
 | `sample/` | One example raw image, with its source identified in `sample/source.txt` |
 | `AIP201TC_CW2_Cover_sheet_2470669.*` | Filled original cover sheet in editable and PDF form |
